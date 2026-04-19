@@ -5,8 +5,6 @@
 
 A full-featured recipe discovery app built with React — search recipes by ingredients, view detailed instructions with inline toggles, filter vegetarian options, and save your favorites.
 
-🔗 **Live Demo:** [maaz-afzal.github.io/recipe-finder-app](https://maaz-afzal.github.io/recipe-finder-app/)
-
 ---
 
 ## ✨ Features
@@ -113,7 +111,3 @@ npm run deploy
 | `random.php` | Get random recipe (for initial load) |
 
 ---
-
-## 👨‍💻 Author
-
-**Maaz Afzal** — [GitHub](https://github.com/maaz-afzal) · [LinkedIn](https://linkedin.com/in/maazafzalkhan)
