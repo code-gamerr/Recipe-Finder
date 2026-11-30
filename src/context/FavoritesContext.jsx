@@ -36,4 +36,5 @@ export const FavoritesProvider = ({ children }) => {
 };
 
 // Custom hook - components mein use karne ke liye
+// eslint-disable-next-line react-refresh/only-export-components
 export const useFavoritesContext = () => useContext(FavoritesContext);

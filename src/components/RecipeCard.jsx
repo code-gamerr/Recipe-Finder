@@ -1,7 +1,6 @@
 import { Heart, ChevronDown, ChevronUp } from "lucide-react";
 import { useFavoritesContext } from "../context/FavoritesContext";
 import { useExpandedRecipesContext } from "../context/ExpandedRecipesContext";
-import { useCallback } from "react";
 import { fetchRecipeById } from "../services/api";
 import { useState, useEffect } from "react";
 
@@ -16,11 +15,20 @@ const RecipeCard = ({ meal }) => {
   // Fetch full details when expanded
   useEffect(() => {
     if (expanded && !fullDetails) {
+      let mounted = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoadingDetails(true);
+      
       fetchRecipeById(meal.idMeal).then((data) => {
-        setFullDetails(data);
-        setLoadingDetails(false);
+        if (mounted) {
+          setFullDetails(data);
+          setLoadingDetails(false);
+        }
       });
+      
+      return () => {
+        mounted = false;
+      };
     }
   }, [expanded, fullDetails, meal.idMeal]);
 
