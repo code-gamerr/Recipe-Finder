@@ -6,7 +6,7 @@ import {
   fetchByCategory,
 } from '../api';
 
-global.fetch = vi.fn();
+globalThis.fetch = vi.fn();
 
 describe('API service', () => {
   beforeEach(() => {
